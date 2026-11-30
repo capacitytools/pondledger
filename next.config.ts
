@@ -7,19 +7,26 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "**.supabase.co",
+        pathname: "/storage/v1/object/public/**",
       },
       {
         protocol: "https",
-        hostname: "://cloudinary.com",
+        hostname: "res.cloudinary.com",
       },
     ],
   },
+
   async redirects() {
     return [
       {
         source: "/:path*",
-        has: [{ type: "host", value: "://pondledger.com" }],
-        destination: "https://pondledger.com*",
+        has: [
+          {
+            type: "host",
+            value: "www.pondledger.com",
+          },
+        ],
+        destination: "https://pondledger.com/:path*",
         permanent: true,
       },
     ];
